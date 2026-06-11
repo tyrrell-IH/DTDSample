@@ -1,4 +1,8 @@
-p1 ようこそ
+<p1>日記一覧</p1>
 <% @diaries.each do |diary| %>
-  <p><%=  diary.date %></p>
+  <p><%= diary.date %></p>
+  <% diary.diary_entries.each do |entry| %>
+    <p><%= entry.content %></p>
+    <br>
+  <% end %>
 <% end %>
