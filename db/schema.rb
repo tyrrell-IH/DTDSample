@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_09_031832) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_12_031337) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -18,6 +18,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_09_031832) do
     t.datetime "created_at", null: false
     t.date "date"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "diary_attachments", force: :cascade do |t|
+    t.string "content_type"
+    t.datetime "created_at", null: false
+    t.bigint "diary_entry_id", null: false
+    t.string "discord_attachment_id"
+    t.string "file_name"
+    t.integer "position"
+    t.datetime "updated_at", null: false
+    t.string "url"
+    t.index ["diary_entry_id"], name: "index_diary_attachments_on_diary_entry_id"
   end
 
   create_table "diary_entries", force: :cascade do |t|
@@ -30,5 +42,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_09_031832) do
     t.index ["diary_id"], name: "index_diary_entries_on_diary_id"
   end
 
+  add_foreign_key "diary_attachments", "diary_entries"
   add_foreign_key "diary_entries", "diaries"
 end
