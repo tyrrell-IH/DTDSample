@@ -13,9 +13,18 @@ namespace :discord_bot do
       diary = Diary.find_or_create_by!(date: date)
 
       discord_messages.each do |message|
-        diary.diary_entries.find_or_create_by!(discord_message_id: message.id.to_s) do |entry|
+        entry = diary.diary_entries.find_or_create_by!(discord_message_id: message.id.to_s) do |entry|
           entry.content = message.content
           entry.posted_at = message.timestamp
+        end
+        message.attachments.each_with_index do |attachment, index|
+          entry.diary_attachments.create!(
+            url: attachment.url,
+            content_type: attachment.content_type,
+            file_name: attachment.filename,
+            position: index,
+            discord_attachment_id: attachment.id
+          )
         end
       end
     end
