@@ -1,0 +1,20 @@
+<div class="container mt-4">
+  <h1 class="mb-4">日記詳細</h1>
+    <div class="card mb-5 diary-card">
+      <div class="card-body">
+        <h2 class="h4 mb-4"><%= @diary.date %></h2>
+
+        <% @diary.diary_entries.each do |entry| %>
+          <%= simple_format(entry.content) %>
+          <% if entry.diary_attachments.any? %>
+            <% entry.diary_attachments.each do |attachment| %>
+              <%= image_tag attachment.url, class: "diary-image" %>
+              <br>
+            <% end %>
+          <% end %>
+          <br>
+        <% end %>
+      </div>
+    </div>
+  <%= link_to "戻る", diaries_path, class: "btn btn-primary" %>
+</div>
