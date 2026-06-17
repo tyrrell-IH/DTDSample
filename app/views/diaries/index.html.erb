@@ -4,16 +4,16 @@
   <% @diaries.each do |diary| %>
     <div class="card mb-5 diary-card">
       <div class="card-body">
-        <h2 class="h4 mb-4"><%= diary.date %></h2>
+        <h2 class="h4 mb-4">
+          <%= diary.date %>
+
+          <% if diary.diary_entries.any? { |entry| entry.diary_attachments.any? } %>
+            <span class="badge bg-secondary ms-2">添付あり</span>
+          <% end %>
+        </h2>
 
         <% diary.diary_entries.each do |entry| %>
           <%= simple_format(entry.content) %>
-          <% if entry.diary_attachments.any? %>
-            <% entry.diary_attachments.each do |attachment| %>
-              <%= image_tag attachment.url, class: "diary-image" %>
-              <br>
-            <% end %>
-          <% end %>
           <br>
         <% end %>
         <%= link_to "詳細", diary_path(diary), class: "btn btn-primary" %>
