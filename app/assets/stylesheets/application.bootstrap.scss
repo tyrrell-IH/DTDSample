@@ -1,0 +1,16 @@
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons';
+
+.diary-card {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.diary-image {
+  display: block;
+  max-width: 300px;
+  max-height: 400px;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
