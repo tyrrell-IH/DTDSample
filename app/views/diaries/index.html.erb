@@ -8,6 +8,13 @@
 
         <% diary.diary_entries.each do |entry| %>
           <%= simple_format(entry.content) %>
+          <% if entry.diary_attachments.any? %>
+            <% entry.diary_attachments.each do |attachment| %>
+              <%= image_tag attachment.url, class: "diary-image" %>
+              <br>
+            <% end %>
+          <% end %>
+          <br>
         <% end %>
       </div>
     </div>
